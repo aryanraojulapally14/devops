@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Registration Form</title>
+
+<style>
+    body{
+        font-family: Arial, sans-serif;
+        background:#f2f2f2;
+    }
+
+    .container{
+        width:400px;
+        margin:40px auto;
+        background:#fff;
+        padding:20px;
+        border-radius:10px;
+        box-shadow:0 0 10px gray;
+    }
+
+    h2{
+    text-align: center;
+    background-color: #007BFF;   /* Blue background */
+    color: white;                /* White text */
+    padding: 12px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    }
+
+    label{
+        font-weight:bold;
+    }
+
+    input{
+        width:100%;
+        padding:8px;
+        margin:5px 0 10px;
+        border:1px solid #ccc;
+        border-radius:5px;
+    }
+
+    .buttons{
+        display:flex;
+        justify-content:space-between;
+        margin-top:15px;
+    }
+
+    button{
+        width:48%;
+        padding:10px;
+        border:none;
+        border-radius:5px;
+        color:white;
+        font-size:16px;
+        cursor:pointer;
+    }
+
+    .register{
+        background:#28a745;
+    }
+
+    .register:hover{
+        background:#218838;
+    }
+
+    .reset{
+        background:#dc3545;
+    }
+
+    .reset:hover{
+        background:#c82333;
+    }
+
+    .error{
+        color:red;
+        font-size:13px;
+        margin-top:-8px;
+        margin-bottom:8px;
+    }
+
+    #successMsg{
+        margin-top:20px;
+        text-align:center;
+        color:green;
+        font-weight:bold;
+        font-size:18px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Student Registration Form</h2>
+
+<form id="studentForm" onsubmit="return validateForm();">
+
+<label>First Name</label>
+<input type="text" id="fname">
+<div class="error" id="fnameError"></div>
+
+<label>Last Name</label>
+<input type="text" id="lname">
+<div class="error" id="lnameError"></div>
+
+<label>Roll Number</label>
+<input type="text" id="rollno">
+<div class="error" id="rollError"></div>
+
+<label>Date of Birth</label>
+<input type="date" id="dob">
+<div class="error" id="dobError"></div>
+
+<label>Email</label>
+<input type="email" id="email">
+<div class="error" id="emailError"></div>
+
+<label>Phone Number</label>
+<input type="text" id="phone" maxlength="10">
+<div class="error" id="phoneError"></div>
+
+<div class="buttons">
+    <button type="submit" class="register">Register</button>
+    <button type="reset" class="reset" onclick="clearMessage()">Reset</button>
+</div>
+
+</form>
+
+<div id="successMsg"></div>
+
+</div>
+
+<script>
+
+function clearErrors(){
+    document.getElementById("fnameError").innerHTML="";
+    document.getElementById("lnameError").innerHTML="";
+    document.getElementById("rollError").innerHTML="";
+    document.getElementById("dobError").innerHTML="";
+    document.getElementById("emailError").innerHTML="";
+    document.getElementById("phoneError").innerHTML="";
+}
+
+function clearMessage(){
+    clearErrors();
+    document.getElementById("successMsg").innerHTML="";
+}
+
+function validateForm(){
+
+    clearErrors();
+    document.getElementById("successMsg").innerHTML="";
+
+    let fname=document.getElementById("fname").value.trim();
+    let lname=document.getElementById("lname").value.trim();
+    let roll=document.getElementById("rollno").value.trim();
+    let dob=document.getElementById("dob").value;
+    let email=document.getElementById("email").value.trim();
+    let phone=document.getElementById("phone").value.trim();
+
+    let valid=true;
+
+    if(fname==""){
+        document.getElementById("fnameError").innerHTML="First name is required";
+        valid=false;
+    }
+    else if(!/^[A-Za-z]+$/.test(fname)){
+        document.getElementById("fnameError").innerHTML="Only letters are allowed";
+        valid=false;
+    }
+
+    if(lname==""){
+        document.getElementById("lnameError").innerHTML="Last name is required";
+        valid=false;
+    }
+    else if(!/^[A-Za-z]+$/.test(lname)){
+        document.getElementById("lnameError").innerHTML="Only letters are allowed";
+        valid=false;
+    }
+
+    if(roll==""){
+        document.getElementById("rollError").innerHTML="Roll number is required";
+        valid=false;
+    }
+
+    if(dob==""){
+        document.getElementById("dobError").innerHTML="Date of Birth is required";
+        valid=false;
+    }
+
+    let emailPattern=/^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+    if(email==""){
+        document.getElementById("emailError").innerHTML="Email is required";
+        valid=false;
+    }
+    else if(!emailPattern.test(email)){
+        document.getElementById("emailError").innerHTML="Enter a valid email";
+        valid=false;
+    }
+
+    let phonePattern=/^[0-9]{10}$/;
+
+    if(phone==""){
+        document.getElementById("phoneError").innerHTML="Phone number is required";
+        valid=false;
+    }
+    else if(!phonePattern.test(phone)){
+        document.getElementById("phoneError").innerHTML="Enter a valid 10-digit phone number";
+        valid=false;
+    }
+
+    if(valid){
+        document.getElementById("successMsg").innerHTML=" Registration Successful!";
+        return false;   // Prevent form submission so the message stays visible
+    }
+
+    return false;
+}
+
+</script>
+
+</body>
+</html>
